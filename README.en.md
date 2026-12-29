@@ -21,7 +21,7 @@ This is one run per model and task. A difference of a few points means nothing. 
 - [RESULTS.md](RESULTS.md): points per check, prices, links to the solutions, caveats.
 - [SCORING.md](SCORING.md): what the points are given for.
 - [cloud-search/](cloud-search/): the first task and its checks.
-- [instant/](instant/): the second task.
+- [instant/](instant/): the second task and its tests.
 - [limit/](limit/): the limit measurement, data and fit.
 
 ## Try your model on the first task
@@ -33,5 +33,5 @@ Only Python 3 is needed.
 
 `make_sample.py` writes about 250 files and 11 questions about them. Another word gives another sample, so everybody can make a hidden one. `plain_search.py` shows the answer format: it simply reads a local folder. Put your model's program in its place. `check_update.py` checks whether the search sees changed, deleted and renamed files.
 
-## What is not here
-The hidden tests of the second task. If they were public, the next models could read them. [SCORING.md](SCORING.md) says what they check.
+## The hidden tests are open now
+The models did not see the [tests of the second task](instant/bench_tests.rs) during the comparison. They are published so that our scores can be checked. [instant/TASK.md](instant/TASK.md) says how to run them. New models may have read them already, so compare their results with ours with care.

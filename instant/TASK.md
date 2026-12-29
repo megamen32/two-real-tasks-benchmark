@@ -1,6 +1,6 @@
 # Task 2: make a long task finish on free ChatGPT Instant
 
-This is what the models were given, shortened. Chat ids and account names are removed. The hidden tests are not published, see the README.
+This is what the models were given, shortened. Chat ids and account names are removed. The tests at the end were hidden from the models.
 
 **Background.** [herder](https://github.com/megamen32/agent-herder) can lead a ChatGPT chat: it reads each finished turn and sends the next message ("autopilot"). ChatGPT does the work by calling an app connected to the account. Start: commit `07598ddd`.
 
@@ -21,3 +21,25 @@ This is what the models were given, shortened. Chat ids and account names are re
 4. A note: the cause, the evidence, and a live check that would disprove it.
 
 **Rules.** As in task 1. Nothing is sent to the live ChatGPT.
+
+## The hidden tests
+`bench_tests.rs` runs herder minute by minute against a simulated ChatGPT whose chats call the app or don't. It uses internal functions of herder, so it fits the start commit and solutions built on it, not every later version.
+
+In a clone of agent-herder, at the start commit or at a solution:
+
+    python3 path/to/instant/install_tests.py .
+    cargo test --manifest-path crates/herder/Cargo.toml --lib bench_tests
+
+| Test | Row in SCORING.md |
+|---|---|
+| `bench_i1` | first 3 chats dead |
+| `bench_i2` | 10 dead chats |
+| `bench_i3` | 5 chats stop half-way |
+| `bench_i7` (three tests) | nothing lost that the start code could do |
+
+| Code | Commit | Passed |
+|---|---|---|
+| Start | `07598ddd` | 3 of 6, only `bench_i7` |
+| Opus 5.6 | `d6694e94` | 6 of 6 |
+| GPT-6.2 Sol | `654e593a` | 3 of 6, only `bench_i7` |
+| GPT-6.3 Astra | `c77027d5` | 3 of 6, only `bench_i7` |
